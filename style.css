@@ -1,0 +1,150 @@
+/* Кольори — ті самі, що в застосунку (src/shared/config/theme/tokens.ts). Темна тема — основна. */
+:root {
+  color-scheme: dark light;
+  --bg: #0b0d12;
+  --card: #161920;
+  --card-top: #1c2029;
+  --line: rgba(255, 255, 255, 0.07);
+  --text: #f2f3f5;
+  --text2: #a6abb5;
+  --text3: #80858f;
+  --accent: #8f9bff;
+  --accent-soft: #232a55;
+  --glow: rgba(79, 95, 245, 0.45);
+  --todo: #352b15;
+  --todo-text: #f5c15c;
+  --radius: 20px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --card-top: #ffffff;
+    --line: rgba(22, 24, 29, 0.08);
+    --text: #16181d;
+    --text2: #5e636e;
+    --text3: #9a9ea6;
+    --accent: #3346d3;
+    --accent-soft: #e8ebfc;
+    --glow: rgba(51, 70, 211, 0.14);
+    --todo: #fff1c7;
+    --todo-text: #7a5300;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 520px at 50% 0, var(--glow), transparent 100%) no-repeat,
+    var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 760px; margin: 0 auto; padding: 20px 20px 72px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* Верхня смужка з логотипом */
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); font-weight: 650; font-size: 15px;
+}
+.brand:hover { text-decoration: none; opacity: 0.85; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; }
+
+/* Заголовок сторінки */
+.hero { margin: 40px 0 28px; }
+.eyebrow {
+  display: inline-block; margin: 0 0 12px;
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 650; letter-spacing: 0.02em;
+}
+h1 { margin: 0; font-size: clamp(30px, 6vw, 40px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 750; }
+h1 .sub { display: block; color: var(--text3); font-weight: 600; font-size: 0.6em; letter-spacing: -0.01em; margin-top: 6px; }
+.meta { margin: 12px 0 0; color: var(--text2); font-size: 14px; }
+
+/* Перемикач мов */
+nav.langs {
+  display: inline-flex; gap: 4px; margin-top: 20px; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+}
+nav.langs a {
+  padding: 6px 16px; border-radius: 999px;
+  color: var(--text2); font-size: 14px; font-weight: 600;
+}
+nav.langs a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+
+/* Картки з текстом */
+section.lang {
+  background: linear-gradient(180deg, var(--card-top), var(--card));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 8px 28px 28px; margin-top: 16px;
+}
+section.lang + section.lang { margin-top: 24px; }
+h2 { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; margin: 28px 0 8px; font-weight: 700; }
+h3 { font-size: 16px; margin: 20px 0 6px; font-weight: 650; }
+p { margin: 8px 0; }
+section.lang p, section.lang li { color: var(--text2); }
+section.lang b, section.lang strong { color: var(--text); font-weight: 650; }
+ul { padding-left: 0; list-style: none; margin: 10px 0; }
+li { position: relative; padding-left: 22px; margin: 8px 0; }
+li::before {
+  content: ""; position: absolute; left: 4px; top: 0.68em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.small { color: var(--text3) !important; font-size: 14px; }
+.todo {
+  background: var(--todo); color: var(--todo-text);
+  padding: 1px 6px; border-radius: 6px; font-size: 0.92em; font-weight: 600;
+}
+address { font-style: normal; color: var(--text); line-height: 1.7; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; }
+td, th { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); color: var(--text2); }
+th { color: var(--text); font-weight: 650; }
+.table-wrap { overflow-x: auto; }
+
+/* Головна: плитки-посилання */
+.links { display: grid; gap: 10px; margin-top: 8px; }
+.tile {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--card-top), var(--card));
+  border: 1px solid var(--line); color: var(--text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.tile:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+.tile .ico {
+  flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.tile .ico svg { width: 24px; height: 24px; }
+.tile .txt { flex: 1; min-width: 0; }
+.tile .title { display: block; font-weight: 650; }
+.tile .desc { display: block; color: var(--text3); font-size: 14px; }
+.tile .chev { color: var(--text3); font-size: 20px; }
+.section-label {
+  margin: 32px 0 10px; color: var(--text3);
+  font-size: 13px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+footer {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 6px 18px;
+  color: var(--text3); font-size: 14px;
+}
+footer a { color: var(--text2); }
+
+@media (max-width: 520px) {
+  section.lang { padding: 4px 20px 22px; }
+  .hero { margin-top: 28px; }
+}
